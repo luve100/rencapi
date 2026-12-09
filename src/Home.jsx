@@ -69,59 +69,53 @@ export default function Home() {
   return (
     <div className="bg-gray-100 min-h-screen">
       {/* HEADER */}
-      <header className="bg-white shadow-md sticky top-0 z-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 sm:py-4 flex flex-col sm:flex-row justify-between items-center gap-3">
-          {/* LOGO */}
-          <div className="flex items-center gap-4">
-           <img
-  src="/rencapi-logo.png"
-  alt="Rencapi Logo"
- className="h-10 sm:h-15 w-auto object-contain"
-/>
+    
+<header className="bg-white shadow-md md:sticky md:top-0 md:z-50">
+  <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 sm:py-4 flex flex-col sm:flex-row justify-between items-center gap-3">
 
-            <div>
-              <h1 className="text-xl sm:text-4xl font-extrabold text-gray-900" >
-                Rencapi
-              </h1>
+    {/* LOGO */}
+    <div className="flex items-center gap-3">
+      <img
+        src="/rencapi-logo.png"
+        alt="Rencapi Logo"
+        className="h-10 sm:h-15 w-auto object-contain"
+      />
 
-              <p className="text-gray-500 text-lg">
-                Rentals & Listings
-              </p>
-            </div>
-          </div>
+      <div>
+        <h1 className="text-lg sm:text-4xl font-extrabold text-gray-900">
+          Rencapi
+        </h1>
 
-          {/* NAVIGATION */}
-          <nav className="flex flex-wrap items-center justify-center gap-3 sm:gap-8 text-sm sm:text-xl font-semibold">
-            <a
-              href="/"
-              className="text-gray-700 hover:text-blue-700 transition"
-            >
-              Home
-            </a>
+        <p className="text-gray-500 text-sm sm:text-lg">
+          Rentals & Listings
+        </p>
+      </div>
+    </div>
 
-            <a
-              href="#about"
-              className="text-gray-700 hover:text-blue-700 transition"
-            >
-              About
-            </a>
+    {/* NAVIGATION */}
+    <nav className="flex flex-wrap items-center justify-center gap-4 sm:gap-8 text-sm sm:text-xl font-semibold">
+      <a href="/" className="text-gray-700 hover:text-blue-700 transition">
+        Home
+      </a>
 
-            <Link
-              to="/auth"
-              className="text-gray-700 hover:text-blue-700 transition"
-            >
-              Login
-            </Link>
+      <a href="#about" className="text-gray-700 hover:text-blue-700 transition">
+        About
+      </a>
 
-            <Link
-              to="/auth"
-              className="bg-blue-700 text-white px-6 py-3 rounded-2xl shadow-lg hover:bg-blue-800 transition"
-            >
-              Sign Up
-            </Link>
-          </nav>
-        </div>
-      </header>
+      <Link to="/auth" className="text-gray-700 hover:text-blue-700 transition">
+        Login
+      </Link>
+
+      <Link
+        to="/auth"
+        className="bg-blue-700 text-white px-4 sm:px-6 py-2 sm:py-3 rounded-xl shadow-lg hover:bg-blue-800 transition"
+      >
+        Sign Up
+      </Link>
+    </nav>
+
+  </div>
+</header>
 
       {/* HERO SECTION */}
       <section className="max-w-7xl mx-auto px-6 py-16 flex flex-col md:flex-row items-center justify-between gap-12">
