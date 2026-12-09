@@ -68,41 +68,43 @@ const { error } = await supabase
 
   return (
     <div className="min-h-screen bg-gray-100">
-      {/* HEADER */}
-      <div className="bg-white shadow-md px-6 py-5 flex justify-between items-center">
-        <div>
-          <h1 className="text-3xl font-bold text-gray-900">
-            My Dashboard
-          </h1>
+      
+{/* HEADER */}
+<div className="bg-white shadow-md px-4 sm:px-6 py-4 sm:py-5 flex flex-col sm:flex-row justify-between items-stretch sm:items-center gap-4">
+  <div>
+    <h1 className="text-2xl sm:text-3xl font-bold text-gray-900">
+      My Dashboard
+    </h1>
 
-          <p className="text-gray-500 mt-1">
-            Manage your rental listings
-          </p>
-        </div>
+    <p className="text-gray-500 mt-1">
+      Manage your rental listings
+    </p>
+  </div>
 
-        <div className="flex items-center gap-4">
+  <div className="flex flex-wrap gap-2 w-full sm:w-auto">
+    <Link
+      to="/profile"
+      className="flex-1 min-w-[105px] text-center bg-gray-700 hover:bg-gray-800 text-white px-4 py-3 rounded-xl font-semibold"
+    >
+      Profile
+    </Link>
 
-           <Link
-    to="/profile"
-    className="bg-gray-700 hover:bg-gray-800 text-white px-5 py-3 rounded-xl font-semibold"
-  >
-    Profile
-  </Link>
-          <Link
-            to="/post"
-            className="bg-blue-600 hover:bg-blue-700 text-white px-5 py-3 rounded-xl font-semibold transition"
-          >
-            + Post Listing
-          </Link>
+    <Link
+      to="/post"
+      className="flex-1 min-w-[105px] text-center bg-blue-600 hover:bg-blue-700 text-white px-4 py-3 rounded-xl font-semibold transition"
+    >
+      + Post Listing
+    </Link>
 
-          <button
-            onClick={handleLogout}
-            className="bg-red-500 hover:bg-red-600 text-white px-5 py-3 rounded-xl font-semibold transition"
-          >
-            Logout
-          </button>
-        </div>
-      </div>
+    <button
+      onClick={handleLogout}
+      className="flex-1 min-w-[105px] bg-red-500 hover:bg-red-600 text-white px-4 py-3 rounded-xl font-semibold transition"
+    >
+      Logout
+    </button>
+  </div>
+</div>
+
 
       {/* CONTENT */}
       <div className="max-w-7xl mx-auto px-6 py-10">
