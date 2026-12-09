@@ -70,17 +70,17 @@ export default function Home() {
     <div className="bg-gray-100 min-h-screen">
       {/* HEADER */}
       <header className="bg-white shadow-md sticky top-0 z-50">
-        <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 sm:py-4 flex flex-col sm:flex-row justify-between items-center gap-3">
           {/* LOGO */}
           <div className="flex items-center gap-4">
            <img
   src="/rencapi-logo.png"
   alt="Rencapi Logo"
-  className="h-15 w-auto object-contain"
+ className="h-10 sm:h-15 w-auto object-contain"
 />
 
             <div>
-              <h1 className="text-4xl font-extrabold text-gray-900">
+              <h1 className="text-xl sm:text-4xl font-extrabold text-gray-900" >
                 Rencapi
               </h1>
 
@@ -91,7 +91,7 @@ export default function Home() {
           </div>
 
           {/* NAVIGATION */}
-          <nav className="flex items-center gap-8 text-xl font-semibold">
+          <nav className="flex flex-wrap items-center justify-center gap-3 sm:gap-8 text-sm sm:text-xl font-semibold">
             <a
               href="/"
               className="text-gray-700 hover:text-blue-700 transition"
@@ -127,7 +127,7 @@ export default function Home() {
       <section className="max-w-7xl mx-auto px-6 py-16 flex flex-col md:flex-row items-center justify-between gap-12">
         {/* LEFT SIDE */}
         <div className="max-w-2xl">
-          <h2 className="text-6xl font-extrabold text-gray-900 leading-tight">
+          <h2 className="text-3xl sm:text-5xl md:text-6xl font-extrabold text-gray-900 leading-tight">
             Find Rentals,
             <br />
             Cars & Equipment
@@ -135,12 +135,12 @@ export default function Home() {
             Near You
           </h2>
 
-          <p className="text-2xl text-gray-600 mt-6 leading-relaxed">
+         <p className="text-base sm:text-xl md:text-2xl text-gray-600 mt-4 sm:mt-6 leading-relaxed">
             Discover houses, vehicles, machinery and rentals across Zimbabwe
             with ease.
           </p>
 
-          <div className="flex gap-6 mt-10">
+          <div className="flex flex-wrap gap-3 sm:gap-6 mt-6 sm:mt-10">
             <Link
               to="/auth"
               className="bg-blue-700 text-white px-10 py-5 rounded-2xl text-2xl font-bold shadow-lg hover:bg-blue-800 transition"
@@ -491,12 +491,12 @@ export default function Home() {
             <div className="flex flex-col gap-3 text-gray-400">
               <p>
                 Email:
-                support@rencapi.com
+                info@rencapi.com
               </p>
 
               <p>
-                Phone: +263 78 000
-                0000
+                Phone: +263 77 183 2607
+            
               </p>
 
               <p>Zimbabwe</p>
