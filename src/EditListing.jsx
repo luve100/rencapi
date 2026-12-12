@@ -169,13 +169,13 @@ export default function EditListing() {
               className="w-full border border-gray-300 rounded-2xl p-4 focus:outline-none focus:ring-2 focus:ring-blue-500"
               required
             >
-              <option value="">Select Category</option>
-              <option value="House">House</option>
-              <option value="Vehicle">Vehicle</option>
-              <option value="Equipment">Equipment</option>
-              <option value="Land">Land</option>
-              <option value="Space">Space</option>
-              <option value="Other">Other</option>
+             <option value="">Select Category</option>
+<option value="Accommodation">Accommodation</option>
+<option value="Vehicles">Vehicles</option>
+<option value="Equipment">Equipment</option>
+<option value="Land">Land</option>
+<option value="Space">Space</option>
+<option value="Other">Other</option>
             </select>
           </div>
 
