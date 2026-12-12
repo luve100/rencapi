@@ -25,10 +25,15 @@ export default function Post() {
     data: { user },
   } = await supabase.auth.getUser();
 
-  const { data: subscription, error: subError } = await supabase
+ const { data: subscription, error: subError } = await supabase
   .from("subscriptions")
   .select("*")
-  .single();
+  .eq("user_id", user.id)
+  .not("plan", "is", null)
+  .gt("expires_at", new Date().toISOString())
+  .order("created_at", { ascending: false })
+  .limit(1)
+  .maybeSingle();
 
 console.log(subscription);
 console.log(subError);
