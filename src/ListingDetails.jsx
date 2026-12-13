@@ -33,7 +33,12 @@ const [selectedImage, setSelectedImage] = useState(null);
     <div className="min-h-screen bg-gray-100 py-10 px-4">
       <div className="max-w-6xl mx-auto bg-white rounded-3xl shadow-xl overflow-hidden">
 <img
-  src={listing.image_url || listing.image || "https://via.placeholder.com/1200x600"}
+  src={
+  listing.image_url ||
+  listing.images?.[0] ||
+  listing.image ||
+  "https://via.placeholder.com/1200x600"
+}
   alt={listing.title}
   className="w-full h-[500px] object-cover"
 />
@@ -125,16 +130,16 @@ const [selectedImage, setSelectedImage] = useState(null);
                   Phone Number
                 </p>
 
-                <p className="text-xl font-semibold">
-                  {listing.phone}
-                </p>
+             <p className="text-lg sm:text-xl font-semibold break-words">
+  {listing.phone}
+</p>
               </div>
 
               <div className="bg-gray-50 p-6 rounded-2xl">
-                <p className="text-gray-500 text-sm mb-2">
-                  Email Address
-                </p>
-
+                <p className="text-lg sm:text-xl font-semibold break-all">
+  {listing.email}
+</p>
+              
                 <p className="text-xl font-semibold">
                   {listing.email}
                 </p>

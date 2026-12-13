@@ -279,14 +279,15 @@ export default function Home() {
                     key={listing.id}
                     className="bg-white rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition"
                   >
-                    <img
-                      src={
-                        listing.image_url ||
-                        "https://via.placeholder.com/400x300?text=No+Image"
-                      }
-                      alt={listing.title}
-                      className="w-full h-64 object-cover"
-                    />
+                  <img
+  src={
+    listing.image_url ||
+    listing.images?.[0] ||
+    "https://via.placeholder.com/400x300?text=No+Image"
+  }
+  alt={listing.title}
+  className="w-full h-48 sm:h-64 object-cover"
+/>
 
                     <div className="p-6">
 

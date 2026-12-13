@@ -261,7 +261,7 @@ export default function Prohibited() {
             <p className="text-gray-700 mt-3">
               <strong>Rencapi</strong>
               <br />
-              Email: YOUR BUSINESS EMAIL
+              Email: info@rencapi.com
               <br />
               Address: YOUR BUSINESS ADDRESS
             </p>
