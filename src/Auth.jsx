@@ -1,32 +1,34 @@
+
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 import { supabase } from "./supabaseClient";
 
 export default function Auth() {
   const navigate = useNavigate();
 
   const [isLogin, setIsLogin] = useState(true);
-
   const [email, setEmail] = useState("");
-  const [password, setPassword] =
-    useState("");
-
-  const [loading, setLoading] =
-    useState(false);
+  const [password, setPassword] = useState("");
+  const [acceptedTerms, setAcceptedTerms] = useState(false);
+  const [loading, setLoading] = useState(false);
 
   async function handleAuth(e) {
     e.preventDefault();
+
+    if (!isLogin && !acceptedTerms) {
+      alert("Please accept the Terms & Conditions and Privacy Policy.");
+      return;
+    }
 
     setLoading(true);
 
     try {
       // LOGIN
       if (isLogin) {
-        const { error } =
-          await supabase.auth.signInWithPassword({
-            email,
-            password,
-          });
+        const { error } = await supabase.auth.signInWithPassword({
+          email,
+          password,
+        });
 
         if (error) {
           alert(error.message);
@@ -37,20 +39,17 @@ export default function Auth() {
 
       // SIGNUP
       else {
-        const { error } =
-          await supabase.auth.signUp({
-            email,
-            password,
-          });
+        const { error } = await supabase.auth.signUp({
+          email,
+          password,
+        });
 
         if (error) {
           alert(error.message);
         } else {
-          alert(
-            "Account created successfully"
-          );
-
+          alert("Account created successfully");
           setIsLogin(true);
+          setAcceptedTerms(false);
         }
       }
     } catch (err) {
@@ -73,15 +72,11 @@ export default function Auth() {
         </div>
 
         <h1 className="text-5xl font-bold text-center mb-2">
-          {isLogin
-            ? "Welcome Back"
-            : "Create Account"}
+          {isLogin ? "Welcome Back" : "Create Account"}
         </h1>
 
         <p className="text-center text-gray-500 mb-8">
-          {isLogin
-            ? "Sign in to continue"
-            : "Join Rencapi today"}
+          {isLogin ? "Sign in to continue" : "Join Rencapi today"}
         </p>
 
         <div className="mb-5">
@@ -93,9 +88,7 @@ export default function Auth() {
             type="email"
             placeholder="Enter email"
             value={email}
-            onChange={(e) =>
-              setEmail(e.target.value)
-            }
+            onChange={(e) => setEmail(e.target.value)}
             className="w-full border border-gray-300 rounded-2xl p-4 outline-none focus:border-blue-600"
             required
           />
@@ -110,13 +103,36 @@ export default function Auth() {
             type="password"
             placeholder="Enter password"
             value={password}
-            onChange={(e) =>
-              setPassword(e.target.value)
-            }
+            onChange={(e) => setPassword(e.target.value)}
             className="w-full border border-gray-300 rounded-2xl p-4 outline-none focus:border-blue-600"
             required
           />
         </div>
+
+        {!isLogin && (
+          <div className="mb-6 text-sm text-gray-600">
+            <label className="flex items-start gap-2">
+              <input
+                type="checkbox"
+                checked={acceptedTerms}
+                onChange={(e) => setAcceptedTerms(e.target.checked)}
+                className="mt-1"
+                required
+              />
+
+              <span>
+                I agree to Rencapi's{" "}
+                <Link to="/terms" className="text-blue-700 font-semibold">
+                  Terms & Conditions
+                </Link>{" "}
+                and{" "}
+                <Link to="/privacy" className="text-blue-700 font-semibold">
+                  Privacy Policy
+                </Link>.
+              </span>
+            </label>
+          </div>
+        )}
 
         <button
           type="submit"
@@ -137,14 +153,13 @@ export default function Auth() {
 
           <button
             type="button"
-            onClick={() =>
-              setIsLogin(!isLogin)
-            }
+            onClick={() => {
+              setIsLogin(!isLogin);
+              setAcceptedTerms(false);
+            }}
             className="ml-2 text-blue-700 font-bold"
           >
-            {isLogin
-              ? "Sign Up"
-              : "Sign In"}
+            {isLogin ? "Sign Up" : "Sign In"}
           </button>
         </p>
       </form>
