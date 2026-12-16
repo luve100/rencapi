@@ -164,103 +164,52 @@ export default function Home() {
       {/* SEARCH SECTION */}
       <section
         id="listings"
-        className="max-w-7xl mx-auto px-6 pb-10"
+        className="max-w-7xl mx-auto px-4 sm:px-6 pb-10 w-full"
       >
-        <div className="bg-white rounded-3xl shadow-lg p-8">
-          <h2 className="text-5xl font-bold mb-8">
+        <div className="bg-white rounded-3xl shadow-lg p-5 sm:p-8 w-full min-w-0">
+          <h2 className="text-3xl sm:text-5xl font-bold mb-8">
             Explore Listings
           </h2>
 
-          <div className="grid md:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 w-full min-w-0">
             {/* SEARCH */}
             <input
               type="text"
-             placeholder="Search by listing, city, neighbourhood, category or user..."
+              placeholder="Search by listing, city, neighbourhood, category or user..."
               value={search}
-              onChange={(e) =>
-                setSearch(e.target.value)
-              }
-              className="border border-gray-300 rounded-2xl p-5 text-xl outline-none focus:border-blue-600"
+              onChange={(e) => setSearch(e.target.value)}
+              className="w-full min-w-0 box-border border border-gray-300 rounded-2xl p-5 text-xl outline-none focus:border-blue-600"
             />
 
             {/* CITY FILTER */}
             <select
               value={selectedCity}
-              onChange={(e) =>
-                setSelectedCity(e.target.value)
-              }
-              className="border border-gray-300 rounded-2xl p-5 text-xl outline-none focus:border-blue-600"
+              onChange={(e) => setSelectedCity(e.target.value)}
+              className="w-full min-w-0 box-border border border-gray-300 rounded-2xl p-5 text-xl outline-none focus:border-blue-600"
             >
-              <option value="">
-                All Cities
-              </option>
-
-              <option value="Harare">
-                Harare
-              </option>
-
-              <option value="Bulawayo">
-                Bulawayo
-              </option>
-
-              <option value="Kwekwe">
-                Kwekwe
-              </option>
-
-              <option value="Gweru">
-                Gweru
-              </option>
-
-              <option value="Mutare">
-                Mutare
-              </option>
+              <option value="">All Cities</option>
+              <option value="Harare">Harare</option>
+              <option value="Bulawayo">Bulawayo</option>
+              <option value="Kwekwe">Kwekwe</option>
+              <option value="Gweru">Gweru</option>
+              <option value="Mutare">Mutare</option>
             </select>
 
             {/* CATEGORY FILTER */}
             <select
               value={selectedCategory}
-              onChange={(e) =>
-                setSelectedCategory(
-                  e.target.value
-                )
-              }
-              className="border border-gray-300 rounded-2xl p-5 text-xl outline-none focus:border-blue-600"
+              onChange={(e) => setSelectedCategory(e.target.value)}
+              className="w-full min-w-0 box-border border border-gray-300 rounded-2xl p-5 text-xl outline-none focus:border-blue-600"
             >
-            <option value="">
-  All Categories
-</option>
-
-<option value="Accommodation">
-  Accommodation
-</option>
-
-<option value="Vehicle">
-  Vehicle
-</option>
-
-<option value="Equipment">
-  Equipment
-</option>
-
-<option value="Land">
-  Land
-</option>
-
-<option value="Space">
-  Space
-</option>
-
-<option value="Office">
-  Office
-</option>
-
-<option value="Commercial">
-  Commercial
-</option>
-
-<option value="Other">
-  Other
-</option>
+              <option value="">All Categories</option>
+              <option value="Accommodation">Accommodation</option>
+              <option value="Vehicle">Vehicle</option>
+              <option value="Equipment">Equipment</option>
+              <option value="Land">Land</option>
+              <option value="Space">Space</option>
+              <option value="Office">Office</option>
+              <option value="Commercial">Commercial</option>
+              <option value="Other">Other</option>
             </select>
           </div>
         </div>
@@ -280,14 +229,15 @@ export default function Home() {
                     className="bg-white rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition"
                   >
                   <img
-  src={
-    listing.image_url ||
-    listing.images?.[0] ||
-    "https://via.placeholder.com/400x300?text=No+Image"
-  }
-  alt={listing.title}
-  className="w-full h-48 sm:h-64 object-cover"
-/>
+                    src={
+                      listing.image_url ||
+                      listing.images?.[0] ||
+                      listing.image ||
+                      "https://via.placeholder.com/400x300?text=No+Image"
+                    }
+                    alt={listing.title}
+                    className="w-full h-48 sm:h-64 object-cover"
+                  />
 
                     <div className="p-6">
 

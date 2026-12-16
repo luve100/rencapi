@@ -136,13 +136,13 @@ const [selectedImage, setSelectedImage] = useState(null);
               </div>
 
               <div className="bg-gray-50 p-6 rounded-2xl">
-                <p className="text-lg sm:text-xl font-semibold break-all">
-  {listing.email}
-</p>
-              
-                <p className="text-xl font-semibold">
-                  {listing.email}
+                <p className="text-gray-500 text-sm mb-2">
+                  Email Address
                 </p>
+
+               <p className="text-lg sm:text-xl font-semibold break-all">
+  {[...new Set((listing.email || "").split(/[\s,;]+/).filter(Boolean))].join(", ")}
+</p>
               </div>
 
             </div>
