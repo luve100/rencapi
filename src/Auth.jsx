@@ -12,8 +12,41 @@ export default function Auth() {
   const [acceptedTerms, setAcceptedTerms] = useState(false);
   const [loading, setLoading] = useState(false);
 
+
+  async function handleForgotPassword() {
+    const cleanEmail = email.trim().toLowerCase();
+
+    if (!cleanEmail) {
+      alert("Please enter your email address first.");
+      return;
+    }
+
+    setLoading(true);
+
+    try {
+      const { error } = await supabase.auth.resetPasswordForEmail(
+        cleanEmail,
+        {
+          redirectTo: `${window.location.origin}/reset-password`,
+        }
+      );
+
+      if (error) {
+        alert(error.message);
+      } else {
+        alert("Password reset link sent! Please check your email.");
+      }
+    } catch (err) {
+      alert(err.message);
+    } finally {
+      setLoading(false);
+    }
+  }
+
   async function handleAuth(e) {
     e.preventDefault();
+
+    const cleanEmail = email.trim().toLowerCase();
 
     if (!isLogin && !acceptedTerms) {
       alert("Please accept the Terms & Conditions and Privacy Policy.");
@@ -23,10 +56,9 @@ export default function Auth() {
     setLoading(true);
 
     try {
-      // LOGIN
       if (isLogin) {
         const { error } = await supabase.auth.signInWithPassword({
-          email,
+          email: cleanEmail,
           password,
         });
 
@@ -35,28 +67,38 @@ export default function Auth() {
         } else {
           navigate("/dashboard");
         }
-      }
-
-      // SIGNUP
-      else {
-        const { error } = await supabase.auth.signUp({
-          email,
+      } else {
+        const { data, error } = await supabase.auth.signUp({
+          email: cleanEmail,
           password,
+          options: {
+            data: {
+              accepted_terms: true,
+              terms_version: "1.0",
+              privacy_version: "1.0",
+              terms_accepted_at: new Date().toISOString(),
+            },
+          },
         });
 
         if (error) {
           alert(error.message);
+        } else if (data.session) {
+          alert("Account created successfully!");
+          navigate("/dashboard");
         } else {
-          alert("Account created successfully");
+          alert(
+            "Account created! Please check your email to verify your account before signing in."
+          );
           setIsLogin(true);
           setAcceptedTerms(false);
         }
       }
     } catch (err) {
       alert(err.message);
+    } finally {
+      setLoading(false);
     }
-
-    setLoading(false);
   }
 
   return (
@@ -71,7 +113,7 @@ export default function Auth() {
           </div>
         </div>
 
-        <h1 className="text-5xl font-bold text-center mb-2">
+        <h1 className="text-4xl sm:text-5xl font-bold text-center mb-2">
           {isLogin ? "Welcome Back" : "Create Account"}
         </h1>
 
@@ -80,10 +122,7 @@ export default function Auth() {
         </p>
 
         <div className="mb-5">
-          <label className="block font-semibold mb-2">
-            Email
-          </label>
-
+          <label className="block font-semibold mb-2">Email</label>
           <input
             type="email"
             placeholder="Enter email"
@@ -95,10 +134,7 @@ export default function Auth() {
         </div>
 
         <div className="mb-6">
-          <label className="block font-semibold mb-2">
-            Password
-          </label>
-
+          <label className="block font-semibold mb-2">Password</label>
           <input
             type="password"
             placeholder="Enter password"
@@ -108,6 +144,19 @@ export default function Auth() {
             required
           />
         </div>
+
+                {isLogin && (
+          <div className="text-right mb-6">
+            <button
+              type="button"
+              onClick={handleForgotPassword}
+              disabled={loading}
+              className="text-blue-700 font-semibold text-sm"
+            >
+              Forgot Password?
+            </button>
+          </div>
+        )}
 
         {!isLogin && (
           <div className="mb-6 text-sm text-gray-600">
@@ -137,7 +186,7 @@ export default function Auth() {
         <button
           type="submit"
           disabled={loading}
-          className="w-full bg-blue-700 hover:bg-blue-800 text-white font-bold py-4 rounded-2xl transition"
+          className="w-full bg-blue-700 hover:bg-blue-800 text-white font-bold py-4 rounded-2xl transition disabled:opacity-50"
         >
           {loading
             ? "Please wait..."
@@ -166,3 +215,4 @@ export default function Auth() {
     </div>
   );
 }
+

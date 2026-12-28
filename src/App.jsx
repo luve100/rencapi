@@ -4,6 +4,7 @@ import Profile from "./Profile";
 import Terms from "./Terms";
 import Privacy from "./Privacy";
 import Prohibited from "./Prohibited";
+import ResetPassword from "./ResetPassword";
 
 import { supabase } from "./supabaseClient";
 
@@ -124,6 +125,11 @@ export default function App() {
 <Route
   path="/prohibited"
   element={<Prohibited />}
+/>
+
+<Route
+  path="/reset-password"
+  element={<ResetPassword />}
 />
     </Routes>
   );
