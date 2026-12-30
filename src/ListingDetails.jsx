@@ -21,6 +21,23 @@ const [selectedImage, setSelectedImage] = useState(null);
     setListing(data);
   }
 
+  function openImage(img) {
+  window.history.pushState({ imagePreview: true }, "");
+  setSelectedImage(img);
+}
+
+useEffect(() => {
+  function handleBack() {
+    setSelectedImage(null);
+  }
+
+  window.addEventListener("popstate", handleBack);
+
+  return () => {
+    window.removeEventListener("popstate", handleBack);
+  };
+}, []);
+
   if (!listing) {
     return (
       <div className="min-h-screen flex items-center justify-center text-2xl font-semibold">
@@ -51,7 +68,7 @@ const [selectedImage, setSelectedImage] = useState(null);
   key={index}
   src={img}
   alt={`Listing ${index + 1}`}
-  onClick={() => setSelectedImage(img)}
+  onClick={() => openImage(img)}
   className="w-full h-40 object-cover rounded-xl shadow cursor-pointer"
 />
       ))}
@@ -155,7 +172,7 @@ const [selectedImage, setSelectedImage] = useState(null);
       {selectedImage && (
   <div
     className="fixed inset-0 bg-black/90 backdrop-blur-sm flex items-center justify-center z-50 p-4"
-    onClick={() => setSelectedImage(null)}
+    onClick={() => window.history.back()}
   >
 <img
   src={selectedImage}
