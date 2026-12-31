@@ -7,6 +7,7 @@ export default function Home() {
   const [search, setSearch] = useState("");
   const [selectedCity, setSelectedCity] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("");
+  const [selectedSubcategory, setSelectedSubcategory] = useState("");
 
   useEffect(() => {
     fetchListings();
@@ -54,16 +55,19 @@ export default function Home() {
     const matchesCity = selectedCity
       ? listing.city === selectedCity
       : true;
+const matchesCategory = selectedCategory
+  ? listing.category === selectedCategory
+  : true;
 
-    const matchesCategory = selectedCategory
-      ? listing.category === selectedCategory
-      : true;
-
-    return (
-      matchesSearch &&
-      matchesCity &&
-      matchesCategory
-    );
+const matchesSubcategory = selectedSubcategory
+  ? listing.subcategory === selectedSubcategory
+  : true;
+return (
+  matchesSearch &&
+  matchesCity &&
+  matchesCategory &&
+  matchesSubcategory
+);
   });
 
   return (
@@ -211,6 +215,33 @@ export default function Home() {
               <option value="Commercial">Commercial</option>
               <option value="Other">Other</option>
             </select>
+            {(selectedCategory === "Accommodation" ||
+  selectedCategory === "Space") && (
+  <select
+    value={selectedSubcategory}
+    onChange={(e) => setSelectedSubcategory(e.target.value)}
+    className="w-full min-w-0 box-border border border-gray-300 rounded-2xl p-5 text-xl"
+  >
+    <option value="">All Subcategories</option>
+
+    {selectedCategory === "Accommodation" && (
+      <>
+        <option value="Hotels">Hotels</option>
+        <option value="Lodges">Lodges</option>
+        <option value="Housing">Housing</option>
+        <option value="B&B">B&B</option>
+        <option value="Student Accommodation">Student Accommodation</option>
+      </>
+    )}
+
+    {selectedCategory === "Space" && (
+      <>
+        <option value="Grounds">Grounds</option>
+        <option value="Venues">Venues</option>
+      </>
+    )}
+  </select>
+)}
           </div>
         </div>
       </section>

@@ -11,6 +11,7 @@ export default function Post() {
   const [neighbourhood, setNeighbourhood] =
     useState("");
   const [category, setCategory] = useState("");
+  const [subcategory, setSubcategory] = useState("");
   const [description, setDescription] =
     useState("");
   const [phone, setPhone] = useState("");
@@ -115,7 +116,8 @@ const { error } = await supabase
     city,
     neighbourhood,
     category,
-    description,
+subcategory,
+description,
     phone,
     email,
 
@@ -249,9 +251,10 @@ const { error } = await supabase
 
             <select
               value={category}
-              onChange={(e) =>
-                setCategory(e.target.value)
-              }
+             onChange={(e) => {
+  setCategory(e.target.value);
+  setSubcategory("");
+}}
               className="w-full border border-gray-300 rounded-xl px-4 py-3"
               required
             >
@@ -292,7 +295,39 @@ const { error } = await supabase
 </option>
             </select>
           </div>
+{(category === "Accommodation" || category === "Space") && (
+  <div>
+    <label className="block mb-2 font-semibold text-gray-700">
+      Subcategory
+    </label>
 
+    <select
+      value={subcategory}
+      onChange={(e) => setSubcategory(e.target.value)}
+      className="w-full border border-gray-300 rounded-xl px-4 py-3"
+      required
+    >
+      <option value="">Select Subcategory</option>
+
+      {category === "Accommodation" && (
+        <>
+          <option value="Hotels">Hotels</option>
+          <option value="Lodges">Lodges</option>
+          <option value="Housing">Housing (Houses & Cottages)</option>
+          <option value="B&B">B&B</option>
+          <option value="Student Accommodation">Student Accommodation</option>
+        </>
+      )}
+
+      {category === "Space" && (
+        <>
+          <option value="Grounds">Grounds</option>
+          <option value="Venues">Venues</option>
+        </>
+      )}
+    </select>
+  </div>
+)}
           <div>
             <label className="block mb-2 font-semibold text-gray-700">
               Description
