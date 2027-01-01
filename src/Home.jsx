@@ -3,6 +3,26 @@ import { Link } from "react-router-dom";
 import { supabase } from "./supabaseClient";
 
 export default function Home() {
+  async function shareListing(listing) {
+  const listingUrl = `${window.location.origin}/listing/${listing.id}`;
+
+  if (navigator.share) {
+    try {
+      await navigator.share({
+        title: listing.title,
+        text: `Check out this listing on Rencapi: ${listing.title}`,
+        url: listingUrl,
+      });
+    } catch (error) {
+      if (error.name !== "AbortError") {
+        console.error("Sharing failed:", error);
+      }
+    }
+  } else {
+    await navigator.clipboard.writeText(listingUrl);
+    alert("Listing link copied!");
+  }
+}
   const [listings, setListings] = useState([]);
   const [search, setSearch] = useState("");
   const [selectedCity, setSelectedCity] = useState("");
@@ -314,6 +334,14 @@ return (
                       >
                         View Details
                       </Link>
+
+                      <button
+  type="button"
+  onClick={() => shareListing(listing)}
+  className="inline-block mt-3 ml-2 bg-green-600 text-white px-5 py-3 rounded-xl font-semibold hover:bg-green-700 transition"
+>
+  Share Listing
+</button>
                     </div>
                   </div>
                 )
