@@ -3,25 +3,16 @@ import { Link } from "react-router-dom";
 import { supabase } from "./supabaseClient";
 
 export default function Home() {
-  async function shareListing(listing) {
-  const listingUrl = `${window.location.origin}/listing/${listing.id}`;
+  function shareListing(listing) {
+  const listingUrl = `https://www.rencapi.com/listing/${listing.id}`;
 
-  if (navigator.share) {
-    try {
-      await navigator.share({
-        title: listing.title,
-        text: `Check out this listing on Rencapi: ${listing.title}`,
-        url: listingUrl,
-      });
-    } catch (error) {
-      if (error.name !== "AbortError") {
-        console.error("Sharing failed:", error);
-      }
-    }
-  } else {
-    await navigator.clipboard.writeText(listingUrl);
-    alert("Listing link copied!");
-  }
+  const message = `Check out this listing on Rencapi: ${listing.title}`;
+
+  const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(
+    `${message}\n${listingUrl}`
+  )}`;
+
+  window.open(whatsappUrl, "_blank");
 }
   const [listings, setListings] = useState([]);
   const [search, setSearch] = useState("");
